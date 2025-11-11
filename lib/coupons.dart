@@ -5,6 +5,7 @@ class CouponsPage extends StatefulWidget {
   @override
   State<CouponsPage> createState() => _CouponsPageState();
 }
+
 class _CouponsPageState extends State<CouponsPage> {
   final GlobalKey<ScaffoldMessengerState> _scaffoldMessengerKey =
       GlobalKey<ScaffoldMessengerState>();
@@ -294,9 +295,62 @@ class CouponCard extends StatefulWidget {
 class _CouponCardState extends State<CouponCard> {
   bool _applied = false;
 
-  void _toggleApply() {
-    setState(() => _applied = !_applied);
-    widget.onApply();
+  void _handleApply() {
+
+    if (!_applied) {
+      setState(() => _applied = true);
+      ScaffoldMessenger.of(context).clearSnackBars();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          behavior: SnackBarBehavior.floating,
+          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          backgroundColor: const Color(0xFF2E7D32),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          content: Row(
+            children: const [
+              Icon(Icons.check_circle, color: Colors.white, size: 20),
+              SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  'Coupon applied',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          duration: const Duration(milliseconds: 1600),
+        ),
+      );
+    } else {
+      ScaffoldMessenger.of(context).clearSnackBars();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          behavior: SnackBarBehavior.floating,
+          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          backgroundColor: const Color(0xFF2E7D32),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          content: Row(
+            children: const [
+              Icon(Icons.info, color: Colors.white, size: 20),
+              SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  'Coupon already applied',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          duration: const Duration(milliseconds: 1600),
+        ),
+      );
+    }
   }
 
   @override
@@ -384,7 +438,7 @@ class _CouponCardState extends State<CouponCard> {
                           ),
                         ),
                         GestureDetector(
-                          onTap: _applied ? null : _toggleApply,
+                          onTap: _handleApply,
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
